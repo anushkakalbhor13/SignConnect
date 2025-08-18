@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Language Learning App</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f3f4f6;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.5;
+      animation: scalePulse 6s ease-in-out infinite;
+    }
+
+    @keyframes scalePulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.2); opacity: 0.7; }
+    }
+
+    .bg-circle:nth-child(1) {
+      top: 5%;
+      left: 15%;
+      width: 18rem;
+      height: 18rem;
+      background: #ff6f61;
+      animation-delay: 0s;
+    }
+
+    .bg-circle:nth-child(2) {
+      bottom: 8%;
+      right: 12%;
+      width: 24rem;
+      height: 24rem;
+      background: #4f46e5;
+      animation-delay: 1s;
+    }
+
+    .bg-circle:nth-child(3) {
+      top: 15%;
+      right: 15%;
+      width: 16rem;
+      height: 16rem;
+      background: #22d3ee;
+      animation-delay: 2s;
+    }
+
+    .bg-circle:nth-child(4) {
+      bottom: 10%;
+      left: 20%;
+      width: 20rem;
+      height: 20rem;
+      background: #facc15;
+      animation-delay: 3s;
+    }
+
+    .hand-icon {
+      position: absolute;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50%;
+      z-index: 2;
+      transition: transform 0.3s ease;
+    }
+
+    .hand-icon:hover {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .hand-icon.animated {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .hand-icon:nth-child(1) {
+      top: 50%;
+      left: 20%;
+      font-size: 3.5rem;
+      padding: 1.5rem;
+      background: #ff6f61;
+    }
+
+
+    .hand-icon:nth-child(3) {
+      bottom: 10%;
+      left: 15%;
+      font-size: 4.5rem;
+      padding: 1.75rem;
+      background: #22d3ee;
+      transform: rotate(-10deg);
+    }
+
+    .hand-icon:nth-child(4) {
+      bottom: 7%;
+      right: 15%;
+      font-size: 6.5rem;
+      padding: 1.5rem;
+      background: #ffb3e1;
+      transform: rotate(10deg);
+    }
+
+    .hand-icon:nth-child(5) {
+      top: 30%;
+      left: 20%;
+      font-size: 6.5rem;
+      padding: 2.25rem;
+      background: #4f46e5;
+    }
+
+    .hand-icon:nth-child(6) {
+      top: 3%;
+      right: 48%;
+      font-size: 5rem;
+      padding: 1.5rem;
+      background: #22d3ee;
+      transform: rotate(-15deg);
+    }
+    .hand-icon:nth-child(6) {
+      top: 0.5%;
+      right: 46%;
+      font-size: 7rem;
+      padding: 1.5rem;
+      background: #22d3ee;
+      transform: rotate(-15deg);
+    }
+    .hand-icon:nth-child(10) {
+      bottom: 2.5%;
+      left: 50%;
+      font-size: 5.5rem;
+      padding: 1.75rem;
+      background: #8fd3c0;
+    }
+
+    .hand-icon:nth-child(8) {
+      bottom: 40%;
+      right: 20%;
+      font-size: 8rem;
+      padding: 2rem;
+      background: #4f46e5;
+      transform: rotate(20deg);
+    }
+
+    .main-content {
+      text-align: center;
+      z-index: 3;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 2rem;
+      border-radius: 2rem;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .main-content h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      color: #1f2937;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .light-bulb {
+      font-size: 3.5rem;
+      padding: 1.25rem;
+      border-radius: 50%;
+      background: #facc15;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .light-bulb:hover {
+      transform: scale(1.2);
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.8);
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      width: 18rem;
+      margin: 0 auto;
+    }
+
+    .nav-buttons button {
+      background: #4f46e5;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 2rem;
+      font-size: 1.125rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .nav-buttons button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(79, 70, 229, 0.4);
+      background: #4338ca;
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Circles -->
+  <div class="background">
+    <div class="bg-circle"></div>
+    <div class="bg-circle"></div>
+    <div class="bg-circle"></div>
+    <div class="bg-circle"></div>
+  </div>
+
+  <!-- Hand Icons Spread Across the Page -->
+  <div class="hand-icon animated">🤚</div>
+  <div class="hand-icon">✋</div>
+  <div class="hand-icon">👋</div>
+  <div class="hand-icon animated">🖐️</div>
+  <div class="hand-icon">🤟</div>
+  <div class="hand-icon">✌️</div>
+  <div class="hand-icon animated">👌</div>
+  <div class="hand-icon">👍</div>
+  <div class="hand-icon">👍</div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h1>Sign Language <br> Learning</h1>
+    <div class="light-bulb">💡</div>
+    <div class="nav-buttons">
+      <button onclick="navigate('Start')">Start</button>
+    </div>
+  </div>
+
+  <script>
+    function navigate(path) {
+      if (path === 'Start') {
+        window.location.href = 'index.html'; // Replace with your desired path for Start
+      } else if (path === 'Games') {
+        alert(`Navigating to ${path}`); // Placeholder for Games navigation
+      }
+    }
+  </script>
+</body>
+</html>

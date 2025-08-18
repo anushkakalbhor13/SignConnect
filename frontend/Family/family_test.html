@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignConnect | Test Your Family Sign Language Skills</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6a1b9a;
+            --secondary: #00695c;
+            --tertiary: #d81b60;
+            --accent: #ab47bc;
+            --bg-start: #e0f7fa;
+            --bg-end: #ede7f6;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+            margin: 0;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"%3E%3Cpath fill="%236a1b9a" fill-opacity="0.05" d="M0,128L48,138.7C96,149,192,171,288,186.7C384,203,480,213,576,192C672,171,768,117,864,96C960,75,1056,85,1152,106.7C1248,128,1344,160,1392,176L1440,192L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"%3E%3C/path%3E%3C/svg%3E') no-repeat bottom;
+            background-size: 100% 100%;
+            z-index: -1;
+            animation: waveMove 10s infinite linear;
+        }
+        @keyframes waveMove {
+            0% { background-position: 0 bottom; }
+            100% { background-position: 100% bottom; }
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            box-shadow: var(--shadow);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #fff !important;
+            display: flex;
+            align-items: center;
+        }
+        .navbar-brand img {
+            height: 45px;
+            margin-right: 15px;
+            transition: transform 0.3s ease;
+        }
+        .navbar-brand:hover img {
+            transform: rotate(15deg);
+        }
+        .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #e0f7fa !important;
+            transform: translateY(-2px);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #e0f7fa;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .back-arrow {
+            color: #fff;
+            font-size: 2rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 0 15px;
+        }
+        .back-arrow:hover {
+            color: #e0f7fa;
+            transform: translateX(-5px);
+            text-decoration: none;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding-bottom: 50px;
+        }
+        .header-section {
+            padding: 60px 0;
+            background: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"%3E%3Cpath fill="%236a1b9a" fill-opacity="0.1" d="M0,128L48,138.7C96,149,192,171,288,186.7C384,203,480,213,576,192C672,171,768,117,864,96C960,75,1056,85,1152,106.7C1248,128,1344,160,1392,176L1440,192L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"%3E%3C/path%3E%3C/svg%3E') no-repeat center bottom;
+            background-size: cover;
+            text-align: center;
+        }
+        .header-section h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #3e2723;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 0.5rem;
+        }
+        .header-section p {
+            font-size: 1.2rem;
+            color: #5d4037;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Webcam Card */
+        .card {
+            background: #ffffff;
+            border: 2px solid transparent;
+            border-image: linear-gradient(to right, var(--primary), var(--secondary)) 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+            animation: cardEntry 0.5s ease-out;
+        }
+        @keyframes cardEntry {
+            0% { transform: translateY(20px) scale(0.95); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        .card-body {
+            text-align: center;
+            padding: 20px;
+            background: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"%3E%3Ccircle fill="%236a1b9a" fill-opacity="0.05" cx="100" cy="100" r="90"/%3E%3C/svg%3E');
+        }
+        #webcam {
+            border: none;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 640px;
+            height: auto;
+        }
+        #roi {
+            position: absolute;
+            border: none;
+            width: 100%;
+            max-width: 640px;
+            height: auto;
+            top: 0;
+            left: 0;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-warning {
+            background: linear-gradient(to right, #ffca28, var(--primary));
+            border: none;
+            color: #fff;
+        }
+        .btn-warning:hover {
+            background: linear-gradient(to right, var(--primary), #ffca28);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border: none;
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        .btn i {
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #f8f9fa;
+            padding: 1rem 0;
+            text-align: center;
+            color: #5d4037;
+            font-size: 0.9rem;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 767px) {
+            .header-section h1 {
+                font-size: 2.2rem;
+            }
+            .header-section p {
+                font-size: 1rem;
+            }
+            .card-body {
+                padding: 15px;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            .navbar-nav {
+                text-align: center;
+            }
+            .back-arrow {
+                font-size: 1.5rem;
+                padding: 0 10px;
+            }
+            #webcam, #roi {
+                width: 100%;
+                max-width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark shadow">
+        <div class="container">
+            <a href="module_family.html" class="back-arrow" aria-label="Go back to family learning">←</a>
+            <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                <img src="../assets/logo.png" alt="Logo" class="logo-img">
+                <span>SignConnect</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../dashboard.html">Dashboard</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+        <div class="header-section" data-aos="fade-down">
+            <h1>👨‍👩‍👧‍👦 Test Your Family Sign Language Skills</h1>
+            <p class="lead">Perform the family member sign shown below using your webcam. Click "Capture Sign" to record a 3-second gesture.</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-8" data-aos="zoom-in">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 id="current-family" class="text-success mb-3">Loading...</h3>
+                        <video id="webcam" autoplay playsinline></video>
+                        <div id="roi"></div>
+                    </div>
+                </div>
+                <div id="result" class="alert mt-3" style="display: none;"></div>
+                <div class="mt-4 text-center" data-aos="fade-up">
+                    <h4>Score: <span id="score">0</span>/10</h4>
+                    <div class="mt-3">
+                        <button id="capture-family" class="btn btn-warning">
+                            <i class="fas fa-video"></i> Capture Sign
+                        </button>
+                        <button id="skip-family" class="btn btn-warning ms-2" onclick="skipFamily()">
+                            <i class="fas fa-forward"></i> Next/Skip Sign
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="my-5 text-center" data-aos="fade-up">
+            <a href="module_family.html" class="btn btn-primary">
+                <i class="fas fa-arrow-left"></i> Back to Family Learning
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        © 2025 SignConnect | Empowering Communication
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        const video = document.getElementById('webcam');
+        const currentFamily = document.getElementById('current-family');
+        const result = document.getElementById('result');
+        const scoreEl = document.getElementById('score');
+        const captureButton = document.getElementById('capture-family');
+        const skipFamilyBtn = document.getElementById('skip-family');
+        const roi = document.getElementById('roi');
+
+        let currentSign = '';
+        let score = 0;
+        const familyLowercase = ['father', 'mother', 'sister', 'brother', 'husband', 'wife'];
+        const familyDisplay = familyLowercase.map(family => family.charAt(0).toUpperCase() + family.slice(1)); // For display: ['Father', 'Mother', ...]
+        let isCapturing = false;
+
+        // Initialize webcam
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => {
+                video.srcObject = stream;
+                video.onloadedmetadata = () => {
+                    console.log('Webcam loaded successfully');
+                    roi.style.width = `${video.videoWidth}px`;
+                    roi.style.height = `${video.videoHeight}px`;
+                    roi.style.top = '0';
+                    roi.style.left = '0';
+                    newFamily();
+                };
+            })
+            .catch(err => {
+                console.error('Webcam error:', err);
+                result.className = 'alert alert-danger';
+                result.textContent = `Error accessing webcam: ${err.name} - ${err.message}`;
+                result.style.display = 'block';
+            });
+
+        // Select new family member
+        function newFamily() {
+            const randomIndex = Math.floor(Math.random() * familyLowercase.length);
+            currentSign = familyLowercase[randomIndex]; // Lowercase for server
+            const displaySign = familyDisplay[randomIndex]; // Capitalized for display
+            currentFamily.textContent = `Family Member: ${displaySign}`;
+            result.style.display = 'none';
+            captureButton.disabled = false;
+            skipFamilyBtn.disabled = false;
+            console.log(`New family member selected: ${currentSign}`);
+        }
+
+        // Skip or move to next family member
+        function skipFamily() {
+            result.style.display = 'none';
+            captureButton.disabled = false;
+            skipFamilyBtn.disabled = true;
+            newFamily();
+            console.log('Skipped or moved to next family member');
+        }
+
+        // Capture a sequence of frames
+        async function captureSequence() {
+            if (isCapturing) return;
+            isCapturing = true;
+            captureButton.disabled = true;
+            skipFamilyBtn.disabled = true;
+            result.style.display = 'none';
+
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const ctx = canvas.getContext('2d');
+
+            const frames = [];
+            const numFrames = 30; // Capture 30 frames
+            const frameInterval = 100; // 100ms between frames (3 seconds total)
+
+            result.className = 'alert alert-info';
+            result.textContent = 'Capturing... Please perform the gesture.';
+            result.style.display = 'block';
+
+            for (let i = 0; i < numFrames; i++) {
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                const imageData = canvas.toDataURL('image/jpeg');
+                frames.push({ image: imageData });
+                await new Promise(resolve => setTimeout(resolve, frameInterval));
+            }
+
+            // Send the frames to the server
+            try {
+                console.log('Sending request to http://127.0.0.1:5000/predict_family...');
+                const response = await fetch('http://127.0.0.1:5000/predict_family', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ frames: frames }),
+                });
+
+                console.log('Response status:', response.status);
+                if (!response.ok) {
+                    return response.json().then(data => {
+                        throw new Error(`HTTP error! status: ${response.status}, message: ${data.error || 'Unknown error'}`);
+                    });
+                }
+
+                const data = await response.json();
+                console.log('Server response:', data);
+
+                const predicted = data.prediction; // Assuming server returns lowercase (e.g., 'father')
+                const confidence = data.confidence || 'N/A';
+                const displayPredicted = predicted ? predicted.charAt(0).toUpperCase() + predicted.slice(1) : 'None';
+                const displayCurrentSign = currentSign.charAt(0).toUpperCase() + currentSign.slice(1);
+
+                if (predicted !== 'None' && predicted === currentSign) {
+                    score += 1;
+                    scoreEl.textContent = score;
+                    result.className = 'alert alert-success';
+                    result.textContent = `✅ Correct: ${displayPredicted} (Confidence: ${(confidence * 100).toFixed(2)}%)`;
+                    result.style.display = 'block';
+                    if (score >= 10) {
+                        result.textContent = `🎉 Test Completed! Final Score: ${score}/10`;
+                        captureButton.disabled = true;
+                        skipFamilyBtn.disabled = true;
+                    } else {
+                        setTimeout(newFamily, 2000); // Auto-progress after 2 seconds for correct predictions
+                    }
+                } else if (predicted !== 'None') {
+                    result.className = 'alert alert-danger';
+                    result.textContent = `❌ Wrong: Predicted ${displayPredicted} (Confidence: ${(confidence * 100).toFixed(2)}%), Expected ${displayCurrentSign}`;
+                    result.style.display = 'block';
+                    captureButton.disabled = false;
+                    skipFamilyBtn.disabled = false;
+                } else if (data.error) {
+                    result.className = 'alert alert-warning';
+                    result.textContent = `Server error: ${data.error}`;
+                    result.style.display = 'block';
+                    captureButton.disabled = false;
+                    skipFamilyBtn.disabled = false;
+                } else {
+                    result.className = 'alert alert-warning';
+                    result.textContent = `No prediction returned from server`;
+                    result.style.display = 'block';
+                    captureButton.disabled = false;
+                    skipFamilyBtn.disabled = false;
+                }
+            } catch (err) {
+                console.error('Prediction error details:', err);
+                result.className = 'alert alert-danger';
+                result.textContent = `Error: ${err.message}`;
+                result.style.display = 'block';
+                captureButton.disabled = false;
+                skipFamilyBtn.disabled = false;
+            } finally {
+                isCapturing = false;
+            }
+        }
+
+        // Add event listener to the capture button
+        captureButton.addEventListener('click', captureSequence);
+    </script>
+</body>
+</html>

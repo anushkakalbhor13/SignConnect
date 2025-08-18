@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignConnect | Test Your Number Skills</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ff6e40;
+            --secondary-color: #26c6da;
+            --accent-color: #d81b60;
+            --bg-gradient: linear-gradient(135deg, #ffede7 0%, #e0f7fa 100%);
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background: var(--bg-gradient);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+            margin: 0;
+        }
+
+        /* Abstract Background Shapes */
+        .abstract-shape {
+            position: absolute;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        .shape-1 {
+            top: 10%;
+            left: 5%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, var(--secondary-color), transparent);
+            border-radius: 50%;
+        }
+        .shape-2 {
+            bottom: 20%;
+            right: 10%;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, var(--accent-color), transparent);
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            box-shadow: var(--shadow);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #fff !important;
+            display: flex;
+            align-items: center;
+        }
+        .navbar-brand img {
+            height: 45px;
+            margin-right: 15px;
+            transition: transform 0.3s ease;
+        }
+        .navbar-brand:hover img {
+            transform: rotate(15deg);
+        }
+        .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #e0f7fa !important;
+            transform: translateY(-2px);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #e0f7fa;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .back-arrow {
+            color: #fff;
+            font-size: 2rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 0 15px;
+        }
+        .back-arrow:hover {
+            color: #e0f7fa;
+            transform: translateX(-5px);
+            text-decoration: none;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding-bottom: 50px;
+        }
+        .header-section {
+            padding: 60px 0;
+            background: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"%3E%3Cpath fill="%23ff6e40" fill-opacity="0.1" d="M0,128L48,138.7C96,149,192,171,288,186.7C384,203,480,213,576,192C672,171,768,117,864,96C960,75,1056,85,1152,106.7C1248,128,1344,160,1392,176L1440,192L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"%3E%3C/path%3E%3C/svg%3E') no-repeat center bottom;
+            background-size: cover;
+            text-align: center;
+        }
+        .header-section h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #3e2723;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 0.5rem;
+        }
+        .header-section p {
+            font-size: 1.2rem;
+            color: #5d4037;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Webcam Card */
+        .card {
+            background: #ffffff;
+            border: 2px solid transparent;
+            border-image: linear-gradient(to right, var(--primary-color), var(--secondary-color)) 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+            animation: cardEntry 0.5s ease-out;
+        }
+        @keyframes cardEntry {
+            0% { transform: translateY(20px) scale(0.95); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        .card-body {
+            text-align: center;
+            padding: 20px;
+            background: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"%3E%3Ccircle fill="%23ff6e40" fill-opacity="0.05" cx="100" cy="100" r="90"/%3E%3C/svg%3E');
+        }
+        #webcam {
+            border: none;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 640px;
+            height: auto;
+        }
+        #roi {
+            position: absolute;
+            border: none;
+            width: 100%;
+            max-width: 640px;
+            height: auto;
+            top: 0;
+            left: 0;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-warning {
+            background: linear-gradient(to right, #ffca28, #ff6e40);
+            border: none;
+            color: #fff;
+        }
+        .btn-warning:hover {
+            background: linear-gradient(to right, #ff6e40, #ffca28);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        .btn-secondary {
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            border: none;
+            color: #fff;
+        }
+        .btn-secondary:hover {
+            background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        .btn i {
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #f8f9fa;
+            padding: 1rem 0;
+            text-align: center;
+            color: #5d4037;
+            font-size: 0.9rem;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 767px) {
+            .header-section h1 {
+                font-size: 2.2rem;
+            }
+            .header-section p {
+                font-size: 1rem;
+            }
+            .card-body {
+                padding: 15px;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            .navbar-nav {
+                text-align: center;
+            }
+            .back-arrow {
+                font-size: 1.5rem;
+                padding: 0 10px;
+            }
+            #webcam, #roi {
+                width: 100%;
+                max-width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Abstract Shapes -->
+    <div class="abstract-shape shape-1"></div>
+    <div class="abstract-shape shape-2"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark shadow">
+        <div class="container">
+            <a href="module_numbers.html" class="back-arrow" aria-label="Go back to number learning">←</a>
+            <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                <img src="../assets/logo.png" alt="Logo" class="logo-img">
+                <span>SignConnect</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../dashboard.html">Dashboard</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+        <div class="header-section" data-aos="fade-down">
+            <h1>🔢 Test Your Number Sign Language Skills</h1>
+            <p class="lead">Perform the number sign shown below using your webcam.</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-8" data-aos="zoom-in">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 id="current-sign" class="text-success mb-3">Loading...</h3>
+                        <video id="webcam" autoplay playsinline></video>
+                        <div id="roi"></div>
+                    </div>
+                </div>
+                <div id="result" class="alert mt-3" style="display: none;"></div>
+                <div class="mt-4 text-center" data-aos="fade-up">
+                    <h4>Score: <span id="score">0</span>/10</h4>
+                    <div class="mt-3">
+                        <button id="skip-sign" class="btn btn-warning" onclick="skipSign()">
+                            <i class="fas fa-forward"></i> Next/Skip Sign
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="my-5 text-center" data-aos="fade-up">
+            <a href="module_numbers.html" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Number Learning
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        © 2025 SignConnect | Empowering Communication
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        const video = document.getElementById('webcam');
+        const currentSign = document.getElementById('current-sign');
+        const result = document.getElementById('result');
+        const scoreEl = document.getElementById('score');
+        const skipSignBtn = document.getElementById('skip-sign');
+        const roi = document.getElementById('roi');
+
+        let currentNumber = '';
+        let score = 0;
+        const numbers = '0123456789'.split('');
+
+        // Initialize webcam
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => {
+                video.srcObject = stream;
+                video.onloadedmetadata = () => {
+                    console.log('Webcam loaded successfully');
+                    roi.style.width = `${video.videoWidth}px`;
+                    roi.style.height = `${video.videoHeight}px`;
+                    roi.style.top = '0';
+                    roi.style.left = '0';
+                    newNumber();
+                };
+            })
+            .catch(err => {
+                console.error('Webcam error:', err);
+                result.className = 'alert alert-danger';
+                result.textContent = `Error accessing webcam: ${err.name} - ${err.message}`;
+                result.style.display = 'block';
+            });
+
+        // Select new number
+        function newNumber() {
+            currentNumber = numbers[Math.floor(Math.random() * numbers.length)];
+            currentSign.textContent = `Sign: ${currentNumber}`;
+            result.style.display = 'none';
+            skipSignBtn.disabled = false; // Enable the button when a new sign is loaded
+            console.log(`New number selected: ${currentNumber}`);
+        }
+
+        // Skip or move to next sign
+        function skipSign() {
+            result.style.display = 'none';
+            skipSignBtn.disabled = true;
+            newNumber();
+            console.log('Skipped or moved to next sign');
+        }
+
+        // Capture and predict
+        function captureFrame() {
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0);
+            const imageData = canvas.toDataURL('image/jpeg');
+            console.log('Captured frame. Image data length:', imageData.length);
+            return imageData;
+        }
+
+        // Continuous prediction
+        setInterval(() => {
+            if (score < 10 && video.srcObject && video.readyState >= 4) {
+                console.log('Attempting to capture frame and predict...');
+                const image = captureFrame();
+                if (!image || !image.startsWith('data:image/jpeg;base64,')) {
+                    console.error('Invalid image data:', image);
+                    result.className = 'alert alert-danger';
+                    result.textContent = 'Error: Failed to capture webcam image';
+                    result.style.display = 'block';
+                    return;
+                }
+                console.log('Sending request to http://127.0.0.1:5000/predict_numbers...');
+                fetch('http://127.0.0.1:5000/predict_numbers', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ image })
+                })
+                .then(res => {
+                    console.log('Response status:', res.status);
+                    if (!res.ok) {
+                        return res.json().then(data => {
+                            throw new Error(`HTTP error! status: ${res.status}, message: ${data.error || 'Unknown error'}`);
+                        });
+                    }
+                    return res.json();
+                })
+                .then(data => {
+                    console.log('Server response:', data);
+                    const predicted = data.prediction;
+                    const confidence = data.confidence || 'N/A';
+                    if (predicted !== 'None' && predicted === currentNumber) {
+                        score += 1;
+                        scoreEl.textContent = score;
+                        result.className = 'alert alert-success';
+                        result.textContent = `✅ Correct: ${predicted} (Confidence: ${confidence})`;
+                        result.style.display = 'block';
+                        skipSignBtn.disabled = false; // Enable the button after a correct prediction
+                        if (score >= 10) {
+                            result.textContent = `🎉 Test Completed! Final Score: ${score}/10`;
+                            skipSignBtn.disabled = true; // Disable the button when the test is complete
+                        } else {
+                            setTimeout(newNumber, 2000); // Auto-progress after 2 seconds for correct predictions
+                        }
+                    } else if (predicted !== 'None') {
+                        result.className = 'alert alert-danger';
+                        result.textContent = `❌ Wrong: Predicted ${predicted} (Confidence: ${confidence}), Expected ${currentNumber}`;
+                        result.style.display = 'block';
+                        skipSignBtn.disabled = false; // Enable the button after an incorrect prediction
+                    } else if (data.error) {
+                        result.className = 'alert alert-warning';
+                        result.textContent = `Server error: ${data.error}`;
+                        result.style.display = 'block';
+                    } else {
+                        result.className = 'alert alert-warning';
+                        result.textContent = `No prediction returned from server`;
+                        result.style.display = 'block';
+                    }
+                })
+                .catch(err => {
+                    console.error('Prediction error details:', err);
+                    result.className = 'alert alert-danger';
+                    result.textContent = `Error: ${err.message}`;
+                    result.style.display = 'block';
+                });
+            } else {
+                console.log('Prediction skipped: Video not ready or test completed');
+            }
+        }, 3000);
+    </script>
+</body>
+</html>

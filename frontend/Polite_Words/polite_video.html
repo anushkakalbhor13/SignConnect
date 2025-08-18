@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Your Polite Words</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #e91e63;
+            --secondary: #00acc1;
+            --tertiary: #7cb342;
+            --accent: #d81b60;
+            --bg-start: #e0f2f1;
+            --bg-end: #f5f5f5;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+            margin: 0;
+        }
+
+        .abstract-shape {
+            position: absolute;
+            opacity: 0.15;
+            z-index: -1;
+            animation: float 15s infinite ease-in-out;
+        }
+        .shape-1 {
+            top: 10%;
+            left: 5%;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, var(--primary), transparent);
+            border-radius: 50%;
+        }
+        .shape-2 {
+            bottom: 15%;
+            right: 10%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, var(--secondary), transparent);
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .navbar {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            box-shadow: var(--shadow);
+            padding: 1rem 0;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #fff !important;
+            display: flex;
+            align-items: center;
+        }
+        .navbar-brand img {
+            height: 40px;
+            margin-right: 10px;
+            transition: transform 0.3s ease;
+        }
+        .navbar-brand:hover img {
+            transform: rotate(15deg);
+        }
+        .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #e0f7fa !important;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #e0f7fa;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 2rem 0;
+            position: relative;
+        }
+        .header-section {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeIn 1s ease-out;
+        }
+        .header-section h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #3e2723;
+            margin-bottom: 0.5rem;
+        }
+        .header-section p {
+            font-size: 1.1rem;
+            color: #5d4037;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .badge {
+            background: var(--accent);
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: inline-block;
+        }
+
+        .nav-buttons {
+            margin-bottom: 2rem;
+        }
+
+        .section-box {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+        .section-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+        .section-box h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        .section-box h3 i {
+            margin-right: 0.5rem;
+            color: var(--secondary);
+        }
+
+        #video-player, #webcam {
+            width: 100%;
+            max-width: 640px;
+            height: auto;
+            aspect-ratio: 4/3;
+            border: 2px solid var(--secondary);
+            border-radius: 10px;
+            background: #000;
+        }
+        #roi {
+            position: absolute;
+            border: none;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            box-sizing: border-box;
+            pointer-events: none;
+        }
+        .video-container, .webcam-container {
+            position: relative;
+            width: 100%;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        #result, #video-error, #guidance {
+            margin-top: 1rem;
+            font-size: 1rem;
+            color: #5d4037;
+            text-align: center;
+        }
+        #guidance {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .result.correct {
+            color: var(--secondary);
+            animation: bounce 0.5s;
+        }
+        .result.incorrect {
+            color: var(--accent);
+            animation: shake 0.5s;
+        }
+        #video-error {
+            color: var(--accent);
+            display: none;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-success {
+            background: linear-gradient(to right, var(--secondary), #00acc1);
+            border: none;
+            color: #fff;
+        }
+        .btn-secondary {
+            background: linear-gradient(to right, #6c757d, #adb5bd);
+            border: none;
+            color: #fff;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        .btn i {
+            font-size: 1rem;
+        }
+
+        .progress-container {
+            background: #f1f1f1;
+            border-radius: 10px;
+            padding: 0.3rem;
+            margin-top: 1rem;
+            display: none;
+        }
+        .progress-bar {
+            height: 8px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 5px;
+            transition: width 0.3s ease;
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 1rem 0;
+            text-align: center;
+            color: #5d4037;
+            font-size: 0.9rem;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 767px) {
+            .header-section h1 {
+                font-size: 2rem;
+            }
+            .section-box {
+                padding: 1rem;
+            }
+            #video-player, #webcam {
+                max-width: 100%;
+                height: auto;
+            }
+            .video-container, .webcam-container {
+                max-width: 100%;
+            }
+            .btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            .nav-buttons .btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="abstract-shape shape-1"></div>
+    <div class="abstract-shape shape-2"></div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark shadow">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <img src="../assets/logo.png" alt="Logo" class="logo-img">
+                <span>SignConnect</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../dashboard.html">Dashboard</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <div class="header-section" data-aos="fade-down">
+            <h1>Learn Your Polite Words</h1>
+            <p>Practice sign language by performing the polite words shown in the reference video.</p>
+            <span class="badge"><i class="fas fa-star"></i> Practice Mode</span>
+        </div>
+
+        <div class="nav-buttons d-flex justify-content-between mb-4" data-aos="fade-up">
+            <a href="module_polite.html" class="btn btn-secondary" data-bs-toggle="tooltip" title="Return to polite words lessons">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+            <button class="btn btn-success" onclick="nextPoliteWord()" data-bs-toggle="tooltip" title="View the next polite word video">
+                <i class="fas fa-arrow-right"></i> Next
+            </button>
+        </div>
+
+        <div class="row gy-4">
+            <div class="col-lg-6">
+                <div class="section-box" data-aos="fade-right">
+                    <h3><i class="fas fa-video"></i> Reference Video</h3>
+                    <div class="video-container">
+                        <video id="video-player" controls>
+                            <source id="video-source" src="" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div id="video-error"></div>
+                    <p id="current-polite-word" class="text-center mt-2 fw-semibold text-primary">Loading...</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="section-box" data-aos="fade-left">
+                    <h3><i class="fas fa-camera"></i> Your Polite Word</h3>
+                    <div class="webcam-container">
+                        <video id="webcam" autoplay playsinline></video>
+                        <div id="roi"></div>
+                    </div>
+                    <div id="guidance" class="text-center">Click "Capture Polite Word" to record a 3-second gesture.</div>
+                    <div id="result" class="result"></div>
+                    <div class="progress-container mt-3">
+                        <div class="progress-bar" style="width: 0%;" aria-label="Progress"></div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <button id="capture-polite-word" class="btn btn-success" data-bs-toggle="tooltip" title="Capture a 3-second polite word gesture">
+                            <i class="fas fa-video"></i> Capture Polite Word
+                        </button>
+                        <div id="retry-button" style="display: none;">
+                            <button class="btn btn-success mt-2" onclick="retryPoliteWord()" data-bs-toggle="tooltip" title="Try the polite word again">
+                                <i class="fas fa-redo"></i> Retry
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 SignConnect | Empowering Communication
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+        const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
+
+        const videoLinks = {
+            "Please": "Please.mp4",
+            "ThankYou": "ThankYou.mp4",
+            "Sorry": "Sorry.mp4",
+            "ExcuseMe": "ExcuseMe.mp4",
+            "Welcome": "Welcome.mp4",
+            "CanIHelpYou": "CanIHelpYou.mp4"
+        };
+
+        const videoPlayer = document.getElementById('video-player');
+        const videoSource = document.getElementById('video-source');
+        const currentPoliteWord = document.getElementById('current-polite-word');
+        const result = document.getElementById('result');
+        const videoError = document.getElementById('video-error');
+        const webcam = document.getElementById('webcam');
+        const roi = document.getElementById('roi');
+        const retryButton = document.getElementById('retry-button');
+        const guidance = document.getElementById('guidance');
+        const captureButton = document.getElementById('capture-polite-word');
+
+        let currentGesture = null;
+        let isCapturing = false;
+
+        const urlParams = new URLSearchParams(window.location.search);
+        currentGesture = urlParams.get('politeWord');
+        if (!currentGesture || !videoLinks[currentGesture]) {
+            currentPoliteWord.textContent = 'Invalid Polite Word';
+            videoError.textContent = 'No valid polite word selected. Please return to the polite words selection page.';
+            videoError.style.display = 'block';
+        } else {
+            loadPoliteWord(currentGesture);
+        }
+
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            navigator.mediaDevices.getUserMedia({
+                video: {
+                    width: { ideal: 640 },
+                    height: { ideal: 480 },
+                    frameRate: { ideal: 30 }
+                }
+            })
+                .then(stream => {
+                    webcam.srcObject = stream;
+                    webcam.onloadedmetadata = () => {
+                        roi.style.width = `${webcam.videoWidth}px`;
+                        roi.style.height = `${webcam.videoHeight}px`;
+                    };
+                })
+                .catch(err => {
+                    console.error('Webcam error:', err);
+                    result.className = 'result incorrect';
+                    result.textContent = `Error accessing webcam: ${err.name} - ${err.message}`;
+                    result.style.display = 'block';
+                });
+        }
+
+        async function captureSequence() {
+            if (isCapturing) return;
+            isCapturing = true;
+            captureButton.disabled = true;
+            result.style.display = 'none';
+            retryButton.style.display = 'none';
+
+            const canvas = document.createElement('canvas');
+            canvas.width = webcam.videoWidth;
+            canvas.height = webcam.videoHeight;
+            const ctx = canvas.getContext('2d');
+
+            const frames = [];
+            const numFrames = 30;
+            const frameInterval = 100;
+
+            guidance.textContent = 'Capturing... Please perform the gesture.';
+            guidance.style.display = 'block';
+
+            for (let i = 0; i < numFrames; i++) {
+                ctx.drawImage(webcam, 0, 0, canvas.width, canvas.height);
+                const imageData = canvas.toDataURL('image/jpeg', 0.8);
+                frames.push({ image: imageData });
+                await new Promise(resolve => setTimeout(resolve, frameInterval));
+            }
+
+            try {
+                console.log('Sending frames to server for prediction...');
+                const response = await fetch('http://127.0.0.1:5000/predict_polite', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ frames: frames }),
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                console.log('Server response:', data);
+
+                const predicted = data.prediction;
+                const confidence = data.confidence || 'N/A';
+                if (predicted === currentGesture) {
+                    result.className = 'result correct';
+                    result.textContent = `✅ Correct: ${predicted} (Confidence: ${(confidence * 100).toFixed(2)}%). Progress saved!`;
+                    saveProgress(currentGesture, true);
+                    guidance.style.display = 'none';
+                } else if (predicted !== 'None') {
+                    result.className = 'result incorrect';
+                    result.textContent = `❌ Wrong: Predicted ${predicted}. Try centering your hand.`;
+                    guidance.style.display = 'block';
+                } else {
+                    result.className = 'result';
+                    result.textContent = 'No hand detected.';
+                    guidance.style.display = 'block';
+                }
+                result.style.display = 'block';
+                retryButton.style.display = 'block';
+            } catch (err) {
+                console.error('Prediction error:', err);
+                result.className = 'result incorrect';
+                result.textContent = `Error: ${err.message}. Check server or lighting.`;
+                result.style.display = 'block';
+                retryButton.style.display = 'block';
+                guidance.style.display = 'block';
+            } finally {
+                isCapturing = false;
+                captureButton.disabled = false;
+            }
+        }
+
+        function saveProgress(politeWord, completed = true) {
+            const progress = JSON.parse(localStorage.getItem('politeProgress')) || {};
+            progress[politeWord] = { completed };
+            localStorage.setItem('politeProgress', JSON.stringify(progress));
+        }
+
+        function loadPoliteWord(politeWord) {
+            currentPoliteWord.textContent = `Polite Word: ${politeWord}`;
+            const videoUrl = videoLinks[politeWord];
+            console.log('Loading video:', videoUrl);
+            videoSource.src = videoUrl;
+            videoPlayer.load();
+            videoError.style.display = 'none';
+            result.style.display = 'none';
+            retryButton.style.display = 'none';
+            guidance.style.display = 'block';
+
+            videoPlayer.onerror = () => {
+                console.error('Video load error:', videoPlayer.error);
+                videoError.textContent = `Error loading video for ${politeWord}: ${videoPlayer.error.message}`;
+                videoError.style.display = 'block';
+            };
+        }
+
+        function retryPoliteWord() {
+            result.style.display = 'none';
+            retryButton.style.display = 'none';
+            guidance.textContent = 'Click "Capture Polite Word" to record a 3-second gesture.';
+            guidance.style.display = 'block';
+            isCapturing = false;
+        }
+
+        function nextPoliteWord() {
+            const politeWords = Object.keys(videoLinks);
+            const currentIndex = politeWords.indexOf(currentGesture);
+            const nextIndex = (currentIndex + 1) % politeWords.length;
+            const nextPoliteWord = politeWords[nextIndex];
+            window.location.href = `./polite_video.html?politeWord=${nextPoliteWord}`;
+        }
+
+        captureButton.addEventListener('click', captureSequence);
+    </script>
+</body>
+</html>
